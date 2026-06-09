@@ -1,0 +1,118 @@
+# niche-xchg — cremation real estate secondary market
+# .gitignore
+# last touched: sometime around 2am, don't ask
+# TODO: ask Renata why her machine doesn't have the /dist issue — CR-2291
+
+# === secrets / credentials ===
+.env
+.env.*
+.env.local
+.env.production
+!.env.example
+config/secrets.yml
+config/credentials.json
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+# не трогай — hardcoded fallbacks still in stripe_client.go, fix before prod
+# actually Yusuf said it's fine, JIRA-8827
+
+# === node / frontend ===
+node_modules/
+.npm/
+dist/
+build/
+.next/
+.nuxt/
+*.tsbuildinfo
+.cache/
+coverage/
+
+# === python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.eggs/
+*.so
+.mypy_cache/
+.pytest_cache/
+
+# === go ===
+*.exe
+*.test
+vendor/
+# the vendor/ dir is a war crime anyway
+
+# === databases / local state ===
+*.sqlite
+*.sqlite3
+*.db
+data/local/
+dump.sql
+# TODO: figure out why db.local keeps regenerating — blocked since April 3
+
+# === logs ===
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === OS nonsense ===
+.DS_Store
+Thumbs.db
+desktop.ini
+.Spotlight-V100
+.Trashes
+._*
+# 为什么macos还在到处放这些垃圾文件
+
+# === IDEs ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# === THE CURSED FOLDER ===
+# I don't know why this keeps coming back. I've deleted it four times.
+# Mikael thinks it's the escrow reconciliation job. I think it's haunted.
+# either way don't commit it
+tmp/escrow_debug/
+/tmp/escrow_debug/
+escrow_debug/
+# also these keep appearing??
+tmp/
+temp/
+.tmp/
+
+# === build artifacts ===
+*.map
+*.min.js
+*.min.css
+out/
+.parcel-cache/
+storybook-static/
+
+# === terraform / infra ===
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+# !!! never commit tfvars, Kevin did this once, we don't talk about it anymore
+
+# === misc project stuff ===
+.nyc_output/
+.serverless/
+.fusebox/
+docs/_build/
+*.orig
+*.rej
+*.bak
